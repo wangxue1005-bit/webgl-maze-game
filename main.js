@@ -185,6 +185,8 @@ const walls = [
   const statusEl = document.getElementById('status');
   const GAME_TIME = 60;
   let startTime = performance.now();
+  let won = false;
+  let frozenLeft = GAME_TIME; 
 
 function update(dt) {
 const speed = 2.6;
@@ -236,6 +238,8 @@ if (len > 0) {
 
   if (dist < 0.8) {
     gem.taken = true;
+    won = true;
+frozenLeft = Math.max(0, Math.ceil(GAME_TIME - (performance.now() - startTime) / 1000));
     console.log('宝石 +1');
     gemCountEl.textContent = '1';
     statusEl.textContent = '胜利';
@@ -248,6 +252,8 @@ camera.pos[1] = 1.6;
 
 function resetGame() {
   gem.taken = false;
+  won = false;
+frozenLeft = GAME_TIME;
   gemCountEl.textContent = '0';
   timeEl.textContent = '60';
   statusEl.textContent = '进行中';
@@ -274,8 +280,9 @@ function frame(now) {
   const elapsed = (now - startTime) / 1000;
   const left = Math.max(0, Math.ceil(GAME_TIME - elapsed));
 timeEl.textContent = String(left);
-if (gem.taken) {
+if (won) {
   statusEl.textContent = '胜利';
+  timeEl.textContent = String(frozenLeft);
   requestAnimationFrame(frame);
   return;
 }
