@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>3D迷宫寻宝</title>
+<style>
+  body { margin:0; overflow:hidden; background:#111; }
+  #gl { display:block; }
+  #hud {
+    position:absolute; top:10px; left:10px;
+    color:white; font-family:sans-serif;
+    text-shadow:1px 1px 2px #000;
+    font-size:18px;
+  }
+  #tip {
+    position:absolute; bottom:20px; left:50%;
+    transform:translateX(-50%);
+    color:white; background:rgba(0,0,0,.45);
+    font-family:sans-serif;
+  }
+  #crosshair {
+    position:absolute; top:50%; left:50%;
+    width:6px; height:6px;
+    margin:-3px 0 0 -3px;
+    background:white; border-radius:50%;
+  }
+</style>
+</head>
+<body>
+<canvas id="gl" width="800" height="600"></canvas>
+
+<div id="hud">
+  <div>宝石：<span id="gemCount">0</span>/<span id="gemTotal">1</span></div>
+  <div>时间：<span id="time">60</span>s</div>
+  <div>状态：<span id="status">进行中</span></div>
+</div>
+<div id="crosshair"></div>
+<div id="tip">点击画面锁定鼠标，WASD移动，鼠标看方向，点击拾取</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
